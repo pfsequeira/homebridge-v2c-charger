@@ -1,0 +1,56 @@
+{
+  "name": "homebridge-v2c-charger",
+  "displayName": "V2C Charger Lock",
+  "version": "1.0.0",
+  "description": "Homebridge plugin that exposes the lock of a V2C Trydan EV charger as a HomeKit lock, using the charger's local HTTP API (no cloud, no account).",
+  "author": "Francisco Sequeira (pfsequeira)",
+  "license": "MIT",
+  "homepage": "https://github.com/pfsequeira/homebridge-v2c-charger#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pfsequeira/homebridge-v2c-charger.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pfsequeira/homebridge-v2c-charger/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "homekit",
+    "v2c",
+    "trydan",
+    "v2c-trydan",
+    "ev-charger",
+    "charger",
+    "lock",
+    "wallbox"
+  ],
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run lint && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.14.0",
+    "homebridge": "^2.5.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.2"
+  }
+}
