@@ -2,13 +2,11 @@
   "pluginAlias": "V2CCharger",
   "pluginType": "platform",
   "singular": true,
-  "headerDisplay": "Lock and unlock a V2C Trydan EV charger from the Home app. Talks to the charger directly over your local network (no cloud, no account). The only change it can make to the charger is locking or unlocking it.",
-  "footerDisplay": "Give the charger a fixed IP address (DHCP reservation in your router). See the [README](https://github.com/pfsequeira/homebridge-v2c-charger#readme) for details.",
+  "headerDisplay": "Lock and unlock a V2C Trydan EV charger from the Home app. Commands are sent through the V2C Cloud API (API key required); the lock state is read from the charger on your local network when its IP is set. The only change it can make to the charger is locking or unlocking it.",
+  "footerDisplay": "Get your API key at v2c.cloud > API. The key is stored in the Homebridge config.json. See the README for details.",
   "schema": {
     "type": "object",
-    "required": [
-      "host"
-    ],
+    "required": [],
     "properties": {
       "name": {
         "title": "Name",
@@ -16,13 +14,27 @@
         "default": "Car Charger",
         "description": "Name of the HomeKit lock accessory."
       },
-      "host": {
-        "title": "Charger IP address or host name",
+      "apiKey": {
+        "title": "V2C Cloud API key",
         "type": "string",
         "required": true,
+        "x-schema-form": {
+          "type": "password"
+        },
+        "description": "Personal API key generated at v2c.cloud, section API. Required to lock and unlock."
+      },
+      "deviceId": {
+        "title": "Charger ID (optional)",
+        "type": "string",
+        "placeholder": "e.g. DYVQ29",
+        "description": "V2C device ID of the charger. Leave empty to detect it automatically from the chargers paired with your V2C Cloud account."
+      },
+      "host": {
+        "title": "Charger local IP address or host name (optional)",
+        "type": "string",
         "placeholder": "192.168.0.186",
         "pattern": "^(https?://)?[A-Za-z0-9.-]+/?$",
-        "description": "Local IPv4 address or host name of the charger, without port."
+        "description": "Used to read the lock state locally (GET /RealTimeData) without using the cloud quota. If empty, the state is read from the V2C Cloud every 60 s. Give the charger a fixed IP address (DHCP reservation)."
       },
       "pollInterval": {
         "title": "Polling interval (seconds)",
